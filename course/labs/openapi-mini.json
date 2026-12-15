@@ -1,0 +1,29 @@
+{
+  "openapi": "3.1.0",
+  "info": {"title": "Mist workshop subset", "version": "1.0.0"},
+  "servers": [{"url": "https://api.mist.com"}],
+  "paths": {
+    "/api/v1/orgs/{org_id}/sites": {
+      "parameters": [{"$ref": "#/components/parameters/org_id"}],
+      "get": {
+        "operationId": "listOrgSites",
+        "parameters": [{"$ref": "#/components/parameters/limit"}, {"$ref": "#/components/parameters/page"}],
+        "responses": {"200": {"$ref": "#/components/responses/SitesArray"}}
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "org_id": {"name": "org_id", "in": "path", "required": true, "schema": {"type": "string", "format": "uuid"}},
+      "limit": {"name": "limit", "in": "query", "schema": {"type": "integer", "minimum": 0, "default": 100}},
+      "page": {"name": "page", "in": "query", "schema": {"type": "integer", "minimum": 1, "default": 1}}
+    },
+    "responses": {
+      "SitesArray": {"description": "Sites in this page", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/sites"}}}}
+    },
+    "schemas": {
+      "sites": {"type": "array", "items": {"$ref": "#/components/schemas/site"}},
+      "site": {"type": "object", "properties": {"id": {"type": "string", "format": "uuid"}, "name": {"type": "string"}, "timezone": {"type": "string"}}}
+    }
+  }
+}

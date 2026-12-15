@@ -1,0 +1,51 @@
+name: Update Mist OpenAPI
+on:
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency: mist-openapi-update
+
+jobs:
+  update:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Resolve upstream master and regenerate
+        id: generate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          make update-openapi
+          if ! git diff --quiet -- tools/openapi.json sdk/src/generated.rs; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            python3 -c 'import json; print("sha=" + json.load(open("tools/openapi.json"))["revision"])' >> "$GITHUB_OUTPUT"
+            grep -c 'pub fn ' sdk/src/generated.rs | sed 's/^/operations=/' >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.generate.outputs.changed == 'true'
+        run: |
+          rustup toolchain install stable --profile minimal --component rustfmt,clippy
+          RUSTUP_TOOLCHAIN=stable make check package
+      - uses: peter-evans/create-pull-request@22a9089034f40e5a961c8808d113e2c98fb63676 # v7
+        if: steps.generate.outputs.changed == 'true'
+        with:
+          token: ${{ secrets.OAS_PR_TOKEN || github.token }}
+          branch: automation/mist-openapi
+          delete-branch: true
+          add-paths: |
+            tools/openapi.json
+            sdk/src/generated.rs
+          commit-message: "chore: regenerate Mist REST bindings"
+          title: "Update Mist OpenAPI bindings (${{ steps.generate.outputs.operations }} operations)"
+          body: |
+            Generated from [Mist OpenAPI](https://github.com/mistsys/mist_openapi/commit/${{ steps.generate.outputs.sha }}).
+            The generator, Rust tests, formatting, Clippy, rustdoc and packaging passed on Linux.
+            Review changed signatures, removals and cloud coverage before merging.

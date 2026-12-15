@@ -1,0 +1,3 @@
+{"event":"channel_subscribed","channel":"/sites/00000000-0000-4000-8000-000000000001/stats/clients"}
+{"event":"data","channel":"/sites/00000000-0000-4000-8000-000000000001/stats/clients","data":{"sample":1}}
+{"event":"data","channel":"/sites/00000000-0000-4000-8000-000000000001/stats/clients","data":{"sample":2}}

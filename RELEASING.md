@@ -23,8 +23,9 @@ refreshing a single PR on `automation/mist-openapi`. Reserve that branch for
 automation. Review removed operations, changed parameters and cloud changes.
 
 Enable GitHub Actions and allow Actions to create pull requests in the repository
-settings. The built-in token can open the PR. For independent PR checks on bot
-pushes, configure `OAS_PR_TOKEN` as a fine-grained token limited to this repository
+settings. The built-in token can open the PR. GitHub may require a maintainer to
+review the diff and approve the PR workflow run. For unattended PR checks on
+bot pushes, configure `OAS_PR_TOKEN` as a fine-grained token limited to this repository
 with contents and pull requests write access. No automatic merge is configured.
 
 - `make generate` regenerates from the existing pin.

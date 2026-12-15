@@ -1,10 +1,21 @@
-# Learn Rust by designing a Mist SDK
+# mistapi_rust
+
+An async Rust SDK for Juniper Mist with generated REST bindings, token and password authentication, MFA, pagination and WebSocket subscriptions.
+
+[SDK usage](sdk/README.md) · [Automation and releases](RELEASING.md) · [Changelog](CHANGELOG.md)
+
+## Install from Git
+
+```toml
+[dependencies]
+mistapi = { git = "https://github.com/tmunzer/mistapi_rust.git", branch = "main" }
+```
+
+## Learn Rust by designing a Mist SDK
 
 Your first program prints a site name. By the end, a caller should be able to select a Mist cloud, authenticate, read an organization's sites page by page, and subscribe to client statistics for one of those sites. You will generate the REST binding from Mist's OpenAPI document and rehearse shipping the crate to another Rust project.
 
 The Python SDK is your reference for Mist behavior and your starting point for design experiments. Each experiment asks what a caller should experience. For example, if page two fails, can a caller tell which sites it actually observed? Write the desired caller code and a failure test before choosing the Rust implementation.
-
-For SDK maintenance, see the [automation and release guide](RELEASING.md) and [changelog](CHANGELOG.md).
 
 ## Start here
 

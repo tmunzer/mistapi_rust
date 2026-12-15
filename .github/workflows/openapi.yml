@@ -1,5 +1,8 @@
 name: Update Mist OpenAPI
 on:
+  push:
+    branches: [main, master]
+    paths: ['.github/workflows/openapi.yml']
   schedule:
     - cron: '17 5 * * *'
   workflow_dispatch:

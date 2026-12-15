@@ -14,7 +14,7 @@ no Mist credentials. The generation check needs access to raw.githubusercontent.
 
 ## Updating Mist
 
-The daily workflow runs at 05:17 UTC on the default branch. To run it immediately,
+The update workflow runs daily at 05:17 UTC and when its workflow file changes on the default branch. To run it immediately,
 select **Update Mist OpenAPI** in Actions. It follows the same upstream master
 branch as the Python SDK, resolves the full commit hash, downloads that immutable
 JSON and records its SHA-256 in `tools/openapi.json`. Unchanged spec bytes keep
